@@ -4,3 +4,4 @@ $ rustup update
 $ cargo run --bin poseidonos
 ```
 실행하면 됨 (linux 용으로 bindgins.rs 에 약간 수정이 필요한데 이 커밋은 조만간 올릴듯)
+![](https://github.com/yyu-nim/poseidonos-rtype/blob/main/codespaces%20-%20rtype.png)
