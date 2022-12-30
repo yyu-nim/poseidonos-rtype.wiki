@@ -16,7 +16,7 @@ Ubio <-- DataBuffer: composition
 Ubio <-- Callback: composition
 Ubio <-- UBlockDevice: composition
 Ubio <-- IArrayDevice: composition
-Event <|-- Callback : implements
+Event <|-- Callback : inherits
 UBlockDevice <|-- UfileSsd: implements
 Callback <|-- WaitReadDone: implements
 
