@@ -18,6 +18,7 @@ Ubio <-- UBlockDevice: composition
 Ubio <-- IArrayDevice: composition
 Event <|-- Callback : implements
 UBlockDevice <|-- UfileSsd: implements
+Callback <|-- WaitReadDone: implements
 
 class DataBuffer {
   buffer: Arc_Mutex_Vec_u8
@@ -40,7 +41,9 @@ class UBlockDevice {
 }
 
 class IArrayDevice {
-  <<trait>>
+  <<trait: Send>>
+  GetUblock()
+  SetUblock(UBlockDevice)
 }
 
 class UfileSsd {
@@ -48,6 +51,11 @@ class UfileSsd {
   fileSize: usize,
   file: Arc_Mutex_Option_File
   property: DeviceProperty
+}
+
+class WaitReadDone {
+  unparker: Unparker
+  done: bool
 }
 
 
