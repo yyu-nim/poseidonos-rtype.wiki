@@ -12,9 +12,9 @@ classDiagram
 
 Ubio <-- DataBuffer
 Ubio <-- Callback
-Ubio <-- Ubio
 Ubio <-- UBlockDevice
 Ubio <-- IArrayDevice
+Event <|-- Callback : implements
 
 class DataBuffer {
   buffer: Arc_Mutex_Vec_u8
@@ -24,6 +24,7 @@ class DataBuffer {
 
 class Callback {
   <<trait>>
+  Execute()
 }
 
 class UBlockDevice {
@@ -33,6 +34,7 @@ class UBlockDevice {
 class IArrayDevice {
   <<trait>>
 }
+
 
 
 ```
