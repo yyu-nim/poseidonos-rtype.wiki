@@ -2,16 +2,37 @@
 
 classDiagram
   class Ubio
+  <<Arc_Mutex>> Ubio
   Ubio: dir UbioDir
   Ubio: lba u64
   Ubio: arrayId i32
   Ubio: arrayName String
   Ubio: eventIoType BackendEvent
+  Ubio: origin Ubio
 
 Ubio <-- DataBuffer
-Ubio <-- trait_Callback
-Ubio <-- Arc_Mutex_Ubio
+Ubio <-- Callback
+Ubio <-- Ubio
+Ubio <-- UBlockDevice
+Ubio <-- IArrayDevice
 
+class DataBuffer {
+  buffer: Arc_Mutex_Vec_u8
+  size: usize
+  current_address: u64
+}
+
+class Callback {
+  <<trait>>
+}
+
+class UBlockDevice {
+  <<trait>>
+}
+
+class IArrayDevice {
+  <<trait>>
+}
 
 
 ```
