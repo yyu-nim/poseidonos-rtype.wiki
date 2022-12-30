@@ -1,14 +1,16 @@
 ```mermaid
 
 classDiagram
-  class Ubio
-  <<Arc_Mutex>> Ubio
-  Ubio: dir UbioDir
-  Ubio: lba u64
-  Ubio: arrayId i32
-  Ubio: arrayName String
-  Ubio: eventIoType BackendEvent
-  Ubio: origin Ubio
+
+class Ubio {
+  <<Arc_Mutex>>
+  dir: UbioDir
+  lba: u64
+  arrayId: i32
+  arrayName: String
+  eventIoType: BackendEvent
+  origin: Ubio
+}
 
 Ubio <-- DataBuffer: composition
 Ubio <-- Callback: composition
