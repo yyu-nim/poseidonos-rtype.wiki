@@ -10,11 +10,12 @@ classDiagram
   Ubio: eventIoType BackendEvent
   Ubio: origin Ubio
 
-Ubio <-- DataBuffer
-Ubio <-- Callback
-Ubio <-- UBlockDevice
-Ubio <-- IArrayDevice
+Ubio <-- DataBuffer: composition
+Ubio <-- Callback: composition
+Ubio <-- UBlockDevice: composition
+Ubio <-- IArrayDevice: composition
 Event <|-- Callback : implements
+UBlockDevice <|-- UfileSsd: implements
 
 class DataBuffer {
   buffer: Arc_Mutex_Vec_u8
@@ -23,19 +24,29 @@ class DataBuffer {
 }
 
 class Callback {
-  <<trait>>
+  <<trait: Send>>
+}
+
+class Event {
+  <<trait: Send>>
   Execute()
 }
 
 class UBlockDevice {
-  <<trait>>
+  <<trait: Sync+Send>>
+  SubmitAsyncIO()
 }
 
 class IArrayDevice {
   <<trait>>
 }
 
+class UfileSsd {
+  filePath: FilePath
+  fileSize: usize,
+  file: Arc_Mutex_Option_File
+  property: DeviceProperty
+}
 
 
 ```
-- 모든 화살표는 association.
