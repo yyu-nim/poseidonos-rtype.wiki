@@ -69,5 +69,5 @@ class WaitReadDone {
   * 위 다이어그램에는 표현되지 않았지만, `Option<T>` 타입으로 정의된 member들은, pos-cpp 구현에서 Ubio의 생성시점에 초기화되지 않고 추후에 lazy init 되는 변수들을 모사하기 위한 것이다. pos-rtype의 기본 구현이 완료되면, RAII 의 원칙으로 리팩토링 할 수 있을 것으로 기대할 수 있다.
 
 * UfileSsd
-  * `UBlockDevice`가 Sync + Send를 요구하므로, UfileSsd도 mutable access를 요하는 `file`을 Mutex로 보호하여 concurrent access로 인한 race condition 가능성을 차단한다. 현재는 UfileSsd가 I/O를 synchronous 하게 처리하지만, 추후 channel/actor 기반의 리팩토링을 하게 되면, concurrent async submit 기능이 구현될 수 있을 것이다.
-  * 현재 pos-cpp에서는 `UBlockDevice`를 shared_ptr로 여러 owner를 두고 있는 구조이기 때문에, 비슷한 semantics을 유지하기 위해 Arc::clone() 을 써서 reference를 값싸게 복제해서 쓰도록 한다.
+  * `UBlockDevice`가 Sync를 요구하므로, UfileSsd도 mutable access를 요하는 `file`을 Mutex로 보호하여 concurrent access로 인한 race condition 가능성을 차단한다. 현재는 UfileSsd가 I/O를 synchronous 하게 처리하지만, 추후 channel/actor 기반의 리팩토링을 하게 되면, concurrent async submit 기능이 구현될 수 있을 것이다.
+  * `UBlockDevice`가 Send를 요구하는데, 현재 pos-cpp에서는 `UBlockDevice`를 shared_ptr로 여러 owner를 두고 있는 구조이기 때문에, 비슷한 semantics을 유지하기 위해 Arc::clone() 을 써서 reference를 값싸게 복제해서 쓰도록 한다.
