@@ -9,5 +9,5 @@ spdk_event_scheduler::SendSpdkEvent(Some(w_event));
 4. `spdk_event_scheduler::SendSpdkEvent(Some(Box::new(MyStruct{})))`처럼, 방금 구현한 struct 객체를 Some()으로 감싸서 던진다.
 
 
-## Event 구현
+## Event path
 ...
