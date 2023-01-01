@@ -10,4 +10,19 @@ spdk_event_scheduler::SendSpdkEvent(Some(w_event));
 
 
 ## Event path
-...
+```mermaid
+sequenceDiagram
+  participant user
+  participant spdk_event_scheduler.rs
+  participant EventFrameworkApi
+  participant unvmf_io_handler.rs
+  participant SPDKLibrary
+  user->>spdk_event_scheduler.rs: SendSpdkEvent(Option<Box<dyn Event>>)
+  spdk_event_scheduler.rs->>EventFrameworkApi: SendSpdkEvent(EventClosure)
+  EventFrameworkApi->>EventFrameworkApi: eventSingleQueue.push(EventClosure)
+  SPDKLibrary->>unvmf_io_handler.rs: UNVMfCompleteHandler()
+  unvmf_io_handler.rs->>EventFrameworkApi: CompleteSingleQueueEvents()
+  EventFrameworkApi->>EventFrameworkApi: event = eventSingleQueue.pop()
+  EventFrameworkApi->>EventFrameworkApi: execute "event"
+  EventFrameworkApi->>unvmf_io_handler.rs: there are/aren't remaining events
+```
