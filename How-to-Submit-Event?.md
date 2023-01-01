@@ -34,3 +34,14 @@ sequenceDiagram
   EventFrameworkApi->>unvmf_io_handler.rs: there are/aren't remaining events
   end
 ```
+* `UNVMfCompleteHandler`
+  * 원래는, 아래와 같이 pos의 초기화 시점에 SPDK로 function pointer를 등록해서 reactor가 loop을 돌면서 호출해주도록 해야 하지만, 현재 SPDK 통합이 숙제로 남아있기 때문에, `spin_up_completion_reactor()`라는 일종의 fake reactor loop을 만들어서 test context에서 사용하도록 하였음.
+```rust
+impl Poseidonos {
+  ...
+    fn _SetupThreadModel(&self, _conf: &PosConfiguration) {
+      SpdkCallerSingleton.SpdkBdevPosRegisterPoller(Some(UNVMfCompleteHandler));
+      
+  ...
+}
+```
