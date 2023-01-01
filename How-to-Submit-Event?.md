@@ -21,9 +21,9 @@ sequenceDiagram
   pos_modules->>spdk_event_scheduler.rs: SendSpdkEvent(Option<Box<dyn Event>>)
   spdk_event_scheduler.rs->>EventFrameworkApi: SendSpdkEvent(EventClosure)
   EventFrameworkApi->>EventFrameworkApi: eventSingleQueue.push(EventClosure)
-  and aio.rs
+  and AIO::SubmitAsyncIO()
   pos_modules->>spdk_event_scheduler.rs: SendSpdkEvent(Option<Box<WriteSubmission>>)
-  and aio.rs
+  and AIO::SubmitAsyncIO()
   pos_modules->>spdk_event_scheduler.rs: SendSpdkEvent(Option<Box<ReadSubmission>>)
   end
   loop spdk_event_scheduler::spin_up_completion_reactor
