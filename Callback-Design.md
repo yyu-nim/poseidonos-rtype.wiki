@@ -40,4 +40,24 @@ pub trait Callback : Event {
 
 * Callee를 가지지 못한다.
 
+* C++/Java가 가지는 polymorphism 지원이 미흡하다. 따라서, 개발자가 parent/child 가 가진 동일 signature의 method 중 어느 쪽을 호출할지를 명시적으로 지정해주어야 한다. 예를 들어, `Callback`과 `Event`가 모두 `Execute()`라는 method를 가지고 있을 때, Event를 상속받는 Callback을 구현한 struct A가 Callback이 가진 Execute()를 호출하고 싶다면, 명시적으로 `Callback::Execute()` 를 해주어야 한다.
+```rust
+pub trait Event {
+  fn Execute(&mut self) -> bool;
+}
+pub trait Callback : Event {
+  fn Execute(&mut self) -> bool;
+}
+impl Event for Ubio { ... }
+impl Callback for Ubio { ... }
+pub struct Ubio {
+  pub callback: Option<Box<dyn Callback>>,
+}
+...
+if bio.callback.is_some() {
+  let callback_closure = bio.callback.as_deref_mut().unwrap();
+  Callback::Execute(callback_closure);
+}
+```
+
 * 그 밖에 또 있을지도...
