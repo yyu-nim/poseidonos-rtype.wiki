@@ -35,3 +35,9 @@ pub trait Callback : Event {
 }
 
 ```
+
+## Known Limitations
+
+* Callee를 가지지 못한다.
+
+* 그 밖에 또 있을지도...
